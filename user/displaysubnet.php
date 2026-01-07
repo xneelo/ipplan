@@ -257,6 +257,7 @@ if ($_POST) {
                             users.userid=usergrp.userid");
 
                         // Test if there is really someone to send a mail
+                        $sendwarningmail = FALSE;
                         foreach($adminemails as $emailtmp) {
                             if (!empty($emailtmp)) {
                                 $sendwarningmail=TRUE;
@@ -331,7 +332,7 @@ if ($_POST) {
                                 $body="";
                                 if ($result=$ds->GetCustomerDNSInfo($cust)) {
                                     while ($row = $result->FetchRow()) {
-                                        $body.="DNS server: ".$row[ipaddr]."\n";
+                                        $body.="DNS server: ".$row['ipaddr']."\n";
                                     }
                                 }
                                 if (!empty($body))
