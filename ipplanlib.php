@@ -455,10 +455,12 @@ function base_url() {
         $tmp = preg_replace("/\\/user$/i", "", $tmp);
         $tmp = preg_replace("/\\/admin$/i", "", $tmp);
 
+        // Normalize backslashes to forward slashes (Windows compatibility)
+        $tmp = str_replace('\\', '/', $tmp);
+
         // installed in root of a virtual server? then return empty path
-        // second case here is for wierd Windows behaviour - dirname strips
-        // trailing / but not \
-        if ($tmp == "/" or $tmp == '/\\\\' or $tmp == '/\\') return "";
+        // Handle various edge cases for root installations
+        if ($tmp == "/" || $tmp == "" || $tmp == "." || $tmp == '//') return "";
 
         return $tmp;
     }
