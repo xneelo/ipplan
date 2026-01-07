@@ -27,9 +27,22 @@ define("ALLNETS", "255.255.255.255");
 // compress output of all pages - could break things!
 // breaks if there is space after last php close tag in script!
 // must flush with ob_flush if sending from system() call
-// required php 4.0.4, but ipplan requires 4.1.0
-if (!defined("NOCOMPRESS"))
-    ob_start("ob_gzhandler");
+// Note: ob_gzhandler can cause issues on IIS/Windows - use NOCOMPRESS to disable
+if (!defined("NOCOMPRESS")) {
+    // Only use gzip if zlib is available and we're not on IIS (which can have issues)
+    if (function_exists('ob_gzhandler') && extension_loaded('zlib')) {
+        // Check if running on IIS - may need to disable compression
+        $isIIS = (isset($_SERVER['SERVER_SOFTWARE']) && strpos($_SERVER['SERVER_SOFTWARE'], 'IIS') !== false);
+        if (!$isIIS) {
+            ob_start("ob_gzhandler");
+        } else {
+            // On IIS, use regular output buffering without gzip
+            ob_start();
+        }
+    } else {
+        ob_start();
+    }
+}
 
 // set the error reporting level for IPplan (PHP 8.2+)
 error_reporting(E_ALL ^ E_NOTICE ^ E_DEPRECATED);
