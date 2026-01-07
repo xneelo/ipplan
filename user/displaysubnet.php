@@ -57,7 +57,10 @@ list($userfld) = myRegister("A:userfld");  // from modifyipform - need to add re
 list($hname) = myRegister("S:hname");  // from modifyipformmul - need to add rest flds
 list($search, $expr) = myRegister("S:search S:expr");  // search fields
 list($user, $location, $descrip, $telno, $macaddr) = myRegister("S:user S:location S:descrip S:telno S:macaddr");
-list($request) = myRegister("I:request");  // from modifyipform - dummy variable entered 
+list($request) = myRegister("I:request");  // from modifyipform - dummy variable entered
+list($ip) = myRegister("A:ip");  // IP address(es) - can be array
+list($md5str) = myRegister("S:md5str");  // MD5 hash for concurrency check
+list($lnk) = myRegister("S:lnk");  // linked address for NAT 
                                            // from displayrequestip.php
 
 $formerror="";
