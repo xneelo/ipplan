@@ -1038,21 +1038,21 @@ class IPplanDbf {
 class Base extends IPplanDbf {
 
     // form variables
-    var $cust;
-    var $areaindex;
-    var $rangeindex;
-    var $ipaddr = "";
-    var $searchin = 0;
-    var $descrip = "";
+    public $cust;
+    public $areaindex;
+    public $rangeindex;
+    public $ipaddr = "";
+    public $searchin = 0;
+    public $descrip = "";
     // local class variables
-    var $grps;
-    var $custdescrip = "";
-    var $site = "";
-    var $start;
-    var $end;
-    var $subnetsize = 0;   // used for searching over a netrange - called from findfree
-    var $errstr = "";
-    var $err = 0;
+    public $grps;
+    public $custdescrip = "";
+    public $site = "";
+    public $start;
+    public $end;
+    public $subnetsize = 0;   // used for searching over a netrange - called from findfree
+    public $errstr = "";
+    public $err = 0;
 
     function SetGrps($grps) {
 
