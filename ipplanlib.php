@@ -603,7 +603,7 @@ function myheading($q, $title, $displaymenu=true) {
 
     insert($w,$con=container("div",array("class"=>"normalbox")));
     insert($w,$con1=container("div",array("class"=>"footerbox")));
-    insert($con1,block("IPPlan v4.92b"));
+    insert($con1,block("IPPlan v" . IPPLAN_VERSION));
     return $con;
 
 }

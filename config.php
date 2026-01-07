@@ -20,6 +20,9 @@
 
 // NOTE: DO NOT REMOVE ANY LINES FROM THIS FILE
 
+// Version format: YYYY.M.D.revision (e.g., 2025.1.7.1 = first release on Jan 7, 2025)
+define("IPPLAN_VERSION", "2025.1.7.1");
+
 // define some global variables for database connections
 // currently mysql and postgres7 are valid database types.
 // maxsql should be used for mysql with transactions (innodb)
