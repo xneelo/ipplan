@@ -865,15 +865,15 @@ printhtml($p);
 // sequence
 class myFetchRow {
 
-    var $result;
-    var $baseaddr;
-    var $subnetsize;
+    public $result;
+    public $baseaddr;
+    public $subnetsize;
 
-    var $pointer=-1;
-    var $saverow;
-    var $search;
+    public $pointer=-1;
+    public $saverow;
+    public $search;
 
-    function myFetchRow(&$result, $baseaddr, $subnetsize, $search=FALSE) {
+    public function __construct($result, $baseaddr, $subnetsize, $search=FALSE) {
 
         $this->result=$result;
         $this->baseaddr=$baseaddr;
