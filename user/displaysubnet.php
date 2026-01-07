@@ -916,6 +916,10 @@ class myFetchRow {
 
     function __MoveNext() {
         // get row using adodb class
+        if ($this->result === null || $this->result === false) {
+            $this->saverow = false;
+            return false;
+        }
         $this->saverow=$this->result->FetchRow();
         return $this->saverow;
     }
