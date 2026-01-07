@@ -24,16 +24,16 @@
 define("IPPLAN_VERSION", "2026.1.7.1");
 
 // define some global variables for database connections
-// currently mysql and postgres7 are valid database types.
-// maxsql should be used for mysql with transactions (innodb)
-// oci8po is valid for oracle 9i (older versions of oracle
-// are not supported). sybase, ado_mssql and mssql may work too.
-// odbc_mssql should work for windows systems using IIS and mssql
+// For MySQL: use 'mysqli' (supports transactions, required for PHP 7+)
+// For PostgreSQL: use 'postgres9' or 'postgres8'
+// For Oracle: use 'oci8po' (Oracle 9i+)
+// For MS SQL: use 'mssql', 'ado_mssql', or 'odbc_mssql'
+// Note: Old 'mysql' and 'maxsql' drivers removed in PHP 7+ (use mysqli instead)
 // look in the adodb/drivers directory for additional drivers.
 
 // the database user and password is NOT the same user and password
 // used to access IPplan as a regular user.
-define("DBF_TYPE", 'maxsql');
+define("DBF_TYPE", 'mysqli');
 define("DBF_HOST", 'localhost');
 define("DBF_USER", 'ipplan');
 define("DBF_NAME", 'ipplan');
