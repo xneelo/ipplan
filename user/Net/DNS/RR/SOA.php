@@ -29,23 +29,23 @@
 class Net_DNS_RR_SOA extends Net_DNS_RR
 {
     /* class variable definitions {{{ */
-    var $name;
-    var $type;
-    var $class;
-    var $ttl;
-    var $rdlength;
-    var $rdata;
-    var $mname;
-    var $rname;
-    var $serial;
-    var $refresh;
-    var $retry;
-    var $expire;
-    var $minimum;
+    public $name;
+    public $type;
+    public $class;
+    public $ttl;
+    public $rdlength;
+    public $rdata;
+    public $mname;
+    public $rname;
+    public $serial;
+    public $refresh;
+    public $retry;
+    public $expire;
+    public $minimum;
 
     /* }}} */
     /* class constructor - RR(&$rro, $data, $offset = '') {{{ */
-    function Net_DNS_RR_SOA(&$rro, $data, $offset = '')
+    public function __construct($rro, $data, $offset = '')
     {
         $this->name = $rro->name;
         $this->type = $rro->type;

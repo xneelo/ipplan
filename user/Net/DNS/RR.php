@@ -47,13 +47,13 @@ require_once('Net/DNS/RR/AFSDB.php');
 class Net_DNS_RR
 {
     /* class variable definitions {{{ */
-    var $name;
-    var $type;
-    var $class;
-    var $ttl;
-    var $rdlength;
-    var $rdata;
-    var $subclass;
+    public $name;
+    public $type;
+    public $class;
+    public $ttl;
+    public $rdlength;
+    public $rdata;
+    public $subclass;
     /* }}} */
 
     /*
@@ -61,7 +61,7 @@ class Net_DNS_RR
      * instead of a parameter list... UGH... i hate perl...
      */
     /* class constructor - Net_DNS_RR($rrdata) {{{ */
-    function Net_DNS_RR($rrdata)
+    public function __construct($rrdata)
     {
         if (is_string($rrdata)) {
             $this->subclass = $this->new_from_string($rrdata);
