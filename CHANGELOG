@@ -1,3 +1,59 @@
+ipplan v2026.1.7.2 (visuaFUSION fork)
+
+Jan 7, 2026
+		MAJOR: Complete PHP 8.x compatibility overhaul
+			- Updated minimum PHP requirement to 8.0+
+			- Converted all 'var' declarations to 'public' visibility
+			- Converted all old-style constructors to __construct()
+			- Removed deprecated reference parameters from constructors
+			- Fixed undefined variable errors from register_globals removal
+			- Updated error_reporting for PHP 8.x compatibility
+
+		changed: Database driver from mysql/maxsql to mysqli
+			- mysql and maxsql drivers removed in PHP 7+
+			- mysqli driver now required (supports transactions natively)
+			- Updated config.php documentation for driver options
+
+		updated: ADOdb database abstraction library to v5.22.8
+			- Previous version (4.54) from 2004 incompatible with PHP 7+
+
+		fixed: IIS/Windows compatibility issues
+			- Disabled gzip compression (ob_gzhandler) on IIS servers
+			- Fixed base_url() to properly handle Windows path separators
+			- Prevents double-slash URLs that caused ERR_NAME_NOT_RESOLVED
+
+		updated: PHPLayersMenu browser detection
+			- Added detection for Chrome, Firefox, Edge, Safari
+			- Original code (2001-2004) only recognized IE4/5, Netscape 4, Opera 5/6
+
+		updated: Net/DNS library for PHP 8 compatibility
+			- Converted 19 class files to modern PHP syntax
+			- Fixed all constructors and visibility modifiers
+
+		updated: class.smtp.php (PHPMailer) for PHP 8 compatibility
+			- Converted to public visibility and __construct()
+
+		fixed: Multiple undefined variable errors
+			- displaysubnet.php: $ip, $md5str, $lnk, $sendwarningmail
+			- user/admin files: $cust, $admingrp variables
+			- Added null checks for database query results
+
+		fixed: myFetchRow class in displaysubnet.php
+			- Converted to PHP 8 compatible syntax
+			- Added null check in __MoveNext() method
+
+		added: Date-based versioning system (YYYY.M.D.revision)
+			- Replaces old v4.92b versioning
+			- IPPLAN_VERSION constant added to config.php
+			- Version displayed in page footer
+
+		added: Comprehensive README.md documentation
+			- Project history from 2001 to present
+			- Upgrade instructions from v4.92b
+			- Credits for original author Richard Ellerbrock
+
+--------------------------------------------------------------------------------
+
 ipplan v4.92b
 
 Jul 3, 2011
